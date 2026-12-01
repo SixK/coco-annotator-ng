@@ -8,16 +8,26 @@
       class="list-group-item btn btn-link btn-sm text-left"
       :style="{ 'background-color': backgroundColor, color: 'white' }"
     >
-      <div @click="isVisible = !isVisible">
+      <div>
         <i
           v-if="isVisible"
           class="fa fa-eye annotation-icon"
           :style="{ float: 'left', 'padding-right': '10px', color: color }"
+          role="button"
+          tabindex="0"
+          @click="isVisible = !isVisible"
+          @keydown.enter="isVisible = !isVisible"
+          @keydown.space.prevent="isVisible = !isVisible"
         />
         <i
           v-else
           class="fa fa-eye-slash annotation-icon"
           style="float: left; padding-right: 10px; color: gray"
+          role="button"
+          tabindex="0"
+          @click="isVisible = !isVisible"
+          @keydown.enter="isVisible = !isVisible"
+          @keydown.space.prevent="isVisible = !isVisible"
         />
       </div>
 
@@ -54,12 +64,20 @@
         style="float: right"
         data-bs-toggle="modal"
         :data-bs-target="'#annotationSettings' + annotation.id"
+        role="button"
+        tabindex="0"
         @click="onAnnotationSettingsClick"
+        @keydown.enter="onAnnotationSettingsClick"
+        @keydown.space.prevent="onAnnotationSettingsClick"
       />
       <i
         class="fa fa-trash-o annotation-icon"
         style="float: right"
+        role="button"
+        tabindex="0"
         @click="deleteAnnotation(index)"
+        @keydown.enter="deleteAnnotation(index)"
+        @keydown.space.prevent="deleteAnnotation(index)"
       />
     </li>
 
@@ -96,13 +114,21 @@
           style="float: right; color: lightgray"
           data-bs-toggle="modal"
           :data-bs-target="'#keypointSettings' + annotation.id"
+          role="button"
+          tabindex="0"
           @click="onAnnotationKeypointSettingsClick(index)"
+          @keydown.enter="onAnnotationKeypointSettingsClick(index)"
+          @keydown.space.prevent="onAnnotationKeypointSettingsClick(index)"
         />
         <i
           v-if="kp.placed"
           class="fa fa-trash-o annotation-icon"
           style="float: right; color: lightgray"
+          role="button"
+          tabindex="0"
           @click="onDeleteKeypointClick(index)"
+          @keydown.enter="onDeleteKeypointClick(index)"
+          @keydown.space.prevent="onDeleteKeypointClick(index)"
         />
       </li>
     </ul>

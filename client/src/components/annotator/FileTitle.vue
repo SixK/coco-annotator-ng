@@ -4,13 +4,21 @@
       v-show="previousimage != null"
       class="fa fa-arrow-left image-arrows"
       style="float: left"
+      role="button"
+      tabindex="0"
       @click="route(previousimage)"
+      @keydown.enter="route(previousimage)"
+      @keydown.space.prevent="route(previousimage)"
     />
     <i
       v-show="nextimage != null"
       class="fa fa-arrow-right image-arrows"
       style="float: right"
+      role="button"
+      tabindex="0"
       @click="route(nextimage)"
+      @keydown.enter="route(nextimage)"
+      @keydown.space.prevent="route(nextimage)"
     />
 
     <h6

@@ -4,14 +4,18 @@
       v-tooltip.right="name"
       class="fa fa-x fa-cog"
       style="color: white"
-      data-bs-toggle="modal"
-      data-bs-target="#settings"
+      role="button"
+      tabindex="0"
+      @click="openSettingsModal"
+      @keydown.enter="openSettingsModal"
+      @keydown.space.prevent="openSettingsModal"
     />
 
     <br>
     <!-- Modal -->
     <BaseModal
       id="settings"
+      ref="settings"
       title="Image Settings"
     >
       <div class="form-group row">
@@ -88,6 +92,9 @@ import MetaData from "@/components/MetaData.vue";
 import CustomShortcut from "@/components/annotator/CustomShortcut.vue";
 import BaseModal from "@/components/BaseModal";
 import { ref, useTemplateRef } from 'vue';
+
+const settingsModal = useTemplateRef('settings');
+const openSettingsModal = () => settingsModal.value?.showModal();
 
 const metadata = defineModel('metadata', { type: Object, required: true });
 const commands = defineModel('commands', { type: Array, required: true });

@@ -1,6 +1,16 @@
 <template>
   <div>
-    <i v-tooltip.right="name" class="fa fa-x" :class="icon" :style="{ color: iconColor }" @click="click(execute, disabled)" />
+    <i
+      v-tooltip.right="name"
+      class="fa fa-x"
+      :class="icon"
+      :style="{ color: iconColor }"
+      role="button"
+      tabindex="0"
+      @click="click(execute, disabled)"
+      @keydown.enter="click(execute, disabled)"
+      @keydown.space.prevent="click(execute, disabled)"
+    />
     <br>
   </div>
 </template>

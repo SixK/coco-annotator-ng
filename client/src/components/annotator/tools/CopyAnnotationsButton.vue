@@ -4,8 +4,11 @@
       v-tooltip.right="name"
       class="fa fa-x fa-clone"
       style="color: white"
-      data-bs-toggle="modal"
-      data-bs-target="#copyAnnotations"
+      role="button"
+      tabindex="0"
+      @click="openCopyModal"
+      @keydown.enter="openCopyModal"
+      @keydown.space.prevent="openCopyModal"
     />
     <br>
     <!-- Modal -->
@@ -115,6 +118,7 @@ const isVisible = ref(false);
 const localCategories = ref([]);
 
 const copyModal = useTemplateRef('copyModal');
+const openCopyModal = () => copyModal.value?.showModal();
 const closeModal = () => copyModal.value.hideModal();
 
 const copyAnnotations = () => {

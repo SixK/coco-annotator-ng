@@ -1,29 +1,48 @@
 <template>
   <div class="row align-items-center justify-content-center bg-light">
     <ul class="pagination text-center">
-      <li class="page-item" @click="previousPage">
-        <a class="page-link" aria-label="Previous">
+      <li
+        class="page-item"
+        :class="{ disabled: page <= 1 }"
+      >
+        <button
+          type="button"
+          class="page-link"
+          aria-label="Previous"
+          :disabled="page <= 1"
+          @click="previousPage"
+        >
           <span aria-hidden="true">&laquo;</span>
           <span class="sr-only">Previous</span>
-        </a>
+        </button>
       </li>
       <li
         v-for="pageIndex in pageRange"
         :key="pageIndex"
         :class="{ 'page-item': true, active: pageIndex + startPage == page }"
       >
-        <a class="page-link" @click="page = pageIndex + startPage">{{
-          pageIndex + startPage
-        }}</a>
+        <button
+          type="button"
+          class="page-link"
+          @click="page = pageIndex + startPage"
+        >
+          {{ pageIndex + startPage }}
+        </button>
       </li>
       <li
-        :class="{ 'page-item': true, disabled: page == pages }"
-        @click="nextPage"
+        class="page-item"
+        :class="{ disabled: page >= pages }"
       >
-        <a class="page-link" aria-label="Next">
+        <button
+          type="button"
+          class="page-link"
+          aria-label="Next"
+          :disabled="page >= pages"
+          @click="nextPage"
+        >
           <span aria-hidden="true">&raquo;</span>
           <span class="sr-only">Next</span>
-        </a>
+        </button>
       </li>
     </ul>
   </div>
