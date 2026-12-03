@@ -3,7 +3,11 @@
     <div class="card">
       <div
         class="card-header text-left"
+        role="button"
+        tabindex="0"
         @click="showTasks = !showTasks"
+        @keydown.enter="showTasks = !showTasks"
+        @keydown.space.prevent="showTasks = !showTasks"
       >
         {{ name }}
 

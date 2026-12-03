@@ -10,7 +10,8 @@
         class="nav border-bottom shadow-sm"
         style="background-color: var(--app-surface)"
       >
-        <a
+        <button
+          type="button"
           class="btn tab"
           :style="{ color: tab == 'images' ? 'white' : 'darkgray' }"
           @click="tab = 'images'"
@@ -19,8 +20,9 @@
             class="fa fa-picture-o"
             aria-hidden="true"
           /> Images
-        </a>
-        <a
+        </button>
+        <button
+          type="button"
           class="btn tab"
           :style="{ color: tab == 'exports' ? 'white' : 'darkgray' }"
           @click="tab = 'exports'"
@@ -29,8 +31,9 @@
             class="fa fa-share"
             aria-hidden="true"
           /> Exports
-        </a>
-        <a
+        </button>
+        <button
+          type="button"
           class="btn tab"
           :style="{ color: tab == 'members' ? 'white' : 'darkgray' }"
           @click="tab = 'members'"
@@ -39,8 +42,9 @@
             class="fa fa-users"
             aria-hidden="true"
           /> Members
-        </a>
-        <a
+        </button>
+        <button
+          type="button"
           class="btn tab"
           :style="{ color: tab == 'statistics' ? 'white' : 'darkgray' }"
           @click="tab = 'statistics'"
@@ -49,8 +53,9 @@
             class="fa fa-bar-chart"
             aria-hidden="true"
           /> Statistics
-        </a>
-        <a
+        </button>
+        <button
+          type="button"
           class="btn tab"
           :style="{ color: tab == 'settings' ? 'white' : 'darkgray' }"
           @click="tab = 'settings'"
@@ -59,7 +64,7 @@
             class="fa fa-cog"
             aria-hidden="true"
           /> Settings
-        </a>
+        </button>
       </nav>
 
       <div

@@ -3,7 +3,11 @@
     <i
       class="fa fa-plus"
       style="float: right; margin: 0 4px; color: green"
+      role="button"
+      tabindex="0"
       @click="createKeypoints"
+      @keydown.enter="createKeypoints"
+      @keydown.space.prevent="createKeypoints"
     />
 
     <p

@@ -12,7 +12,14 @@
       class="card-header"
     >
       <div :style="{ color: isVisible ? 'white' : 'gray' }">
-        <div @click="onEyeClick">
+        <div
+          role="button"
+          tabindex="0"
+          :aria-label="isVisible ? 'Hide annotations' : 'Show annotations'"
+          @click="onEyeClick"
+          @keydown.enter="onEyeClick"
+          @keydown.space.prevent="onEyeClick"
+        >
           <i
             v-if="isVisible"
             class="fa fa-eye category-icon"
@@ -38,17 +45,24 @@
 
         <i
           class="fa fa-gear category-icon"
-          data-bs-toggle="modal"
-          :data-bs-target="'#categorySettings' + category.id"
           style="float: right; color: white"
-          aria-hidden="true"
+          role="button"
+          tabindex="0"
+          aria-label="Edit category"
+          @click="openCategorySettings"
+          @keydown.enter="openCategorySettings"
+          @keydown.space.prevent="openCategorySettings"
         />
 
         <i
           class="fa fa-plus category-icon"
           style="float: right; color: white; padding-right: 0"
-          aria-hidden="true"
+          role="button"
+          tabindex="0"
+          aria-label="Add annotation"
           @click="createAnnotation"
+          @keydown.enter="createAnnotation"
+          @keydown.space.prevent="createAnnotation"
         />
       </div>
     </div>
@@ -101,6 +115,7 @@
 
     <BaseModal
       :id="'categorySettings' + category.id"
+      ref="categorySettingsModal"
       :title="category.name"
       @hidden="resetCategorySettings"
     >
@@ -218,6 +233,9 @@ const showAnnotations = ref(false);
 const isVisible = ref(false);
 const search = ref("");
 const isMounted = ref(false);
+
+const categorySettingsModal = useTemplateRef('categorySettingsModal');
+const openCategorySettings = () => categorySettingsModal.value?.showModal();
 
 const keypoints = useTemplateRef('keypoints');
 

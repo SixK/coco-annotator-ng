@@ -2,7 +2,11 @@
   <div
     v-show="show"
     class="card"
+    role="button"
+    tabindex="0"
     @click="click"
+    @keydown.enter="click"
+    @keydown.space.prevent="click"
   >
     <div
       :id="'heading' + category.id"
